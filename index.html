@@ -34,6 +34,121 @@
 <body>
 
     <!-- ============================================================
+    INTRO — CINEMATIC OPENING (GM SOFT)
+    يظهر مرة واحدة لكل جلسة · تخطي بالنقر · ?intro لإعادة العرض
+    ============================================================ -->
+    <div class="gmi" id="gmIntro" aria-hidden="true">
+        <div class="gmi-ambient" aria-hidden="true"></div>
+        <div class="gmi-grain" aria-hidden="true"></div>
+
+        <div class="gmi-stage">
+            <div class="gmi-lockup">
+                <span class="gmi-logo">
+                    <img src="favicon.svg" alt="" width="118" height="118" draggable="false" />
+                    <span class="gmi-ring" aria-hidden="true"></span>
+                    <span class="gmi-sweep" aria-hidden="true"></span>
+                </span>
+
+                <span class="gmi-type">
+                    <span class="gmi-row">
+                        <span class="gmi-word">
+                            <i style="--i:0">G</i><i style="--i:1">M</i><i style="--i:2">S</i><i style="--i:3">O</i><i style="--i:4">F</i><i style="--i:5">T</i>
+                        </span>
+                        <b class="gmi-chip">agency</b>
+                    </span>
+                    <span class="gmi-meta">
+                        <i class="gmi-meta-rule" aria-hidden="true"></i>
+                        <i class="gmi-meta-text">Everything you want, we build it</i>
+                    </span>
+                </span>
+            </div>
+        </div>
+
+        <span class="gmi-skip">Skip</span>
+        <span class="gmi-bar" aria-hidden="true"></span>
+    </div>
+    <script>
+        (function () {
+            var el = document.getElementById('gmIntro');
+            if (!el) return;
+            var root = document.documentElement;
+            var KEY = 'gmsoft-intro';
+            var poll = 0, safety = 0, finished = false;
+            var events = ['pointerdown', 'keydown', 'wheel', 'touchstart'];
+
+            function heroAutoplay(state) {
+                try {
+                    var hs = document.querySelector('.heroSwiper');
+                    if (hs && hs.swiper && hs.swiper.autoplay) {
+                        if (state === 'stop') { hs.swiper.autoplay.stop(); } else { hs.swiper.autoplay.start(); }
+                    }
+                } catch (e) {}
+            }
+
+            function finish() {
+                if (finished) return;
+                finished = true;
+                if (poll) clearInterval(poll);
+                if (safety) clearTimeout(safety);
+                unbind();
+                root.setAttribute('data-intro', 'done');
+                try { document.body.style.overflow = ''; } catch (e) {}
+                heroAutoplay('start');
+                if (el.parentNode) el.parentNode.removeChild(el);
+            }
+
+            function skip() {
+                if (finished) return;
+                unbind();
+                el.classList.add('is-skip');
+                safety = setTimeout(finish, 500);
+            }
+
+            function unbind() {
+                events.forEach(function (n) { removeEventListener(n, skip, true); });
+            }
+
+            /* هل شوهد من قبل في هذه الجلسة؟ (?intro يعيد تشغيله) */
+            var seen = false;
+            try {
+                if (/[?&]intro(=|&|$)/.test(location.search)) sessionStorage.removeItem(KEY);
+                seen = !!sessionStorage.getItem(KEY);
+                if (!seen) sessionStorage.setItem(KEY, '1');
+            } catch (e) { seen = true; }
+
+            if (seen || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+                root.setAttribute('data-intro', 'done');
+                if (el.parentNode) el.parentNode.removeChild(el);
+                return;
+            }
+
+            root.setAttribute('data-intro', 'on');
+            try { document.body.style.overflow = 'hidden'; } catch (e) {}
+
+            /* أوقف سلايدر الهيرو خلف الشاشة وأعده عند الانتقال */
+            poll = setInterval(function () {
+                try {
+                    var hs = document.querySelector('.heroSwiper');
+                    if (hs && hs.swiper && hs.swiper.autoplay) {
+                        hs.swiper.autoplay.stop();
+                        clearInterval(poll); poll = 0;
+                    }
+                } catch (e) { clearInterval(poll); poll = 0; }
+            }, 120);
+
+            events.forEach(function (n) { addEventListener(n, skip, { capture: true, passive: true }); });
+
+            /* نهاية العرض الطبيعي = ذوبان الستار (gmi-veil) */
+            el.addEventListener('animationend', function (e) {
+                if (e.animationName === 'gmi-veil') finish();
+            });
+
+            /* شبكة أمان: إخفاء قسري بعد 6 ثوانٍ */
+            safety = setTimeout(finish, 6000);
+        })();
+    </script>
+
+    <!-- ============================================================
     HEADER
     ============================================================ -->
     <header class="gm-header" id="gmHeader">

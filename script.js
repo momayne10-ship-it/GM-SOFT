@@ -679,3 +679,131 @@ document.addEventListener('DOMContentLoaded', function() {
         window.addEventListener('load', restoreSection);
     }
 })();
+
+// ============================================================
+// MEETING BOOKING DIALOG (English page — optional element)
+// ============================================================
+(function () {
+    const dialog = document.getElementById('meetingDialog');
+    const openBtn = document.getElementById('bookMeetingBtn');
+    if (!dialog) return;
+
+    const map = dialog.querySelector('iframe[data-src]');
+    let isOpen = false;
+    let lastTrigger = openBtn || document.querySelector('[data-meeting-trigger]');
+
+    function finishClose() {
+        if (!isOpen) return;
+        isOpen = false;
+        document.body.classList.remove('meeting-dialog-open');
+        if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
+    }
+
+    function openMeetingDialog(trigger) {
+        if (trigger) lastTrigger = trigger;
+        // Load the map only when the dialog is actually opened.
+        if (map && !map.getAttribute('src')) {
+            map.setAttribute('src', map.getAttribute('data-src'));
+        }
+        if (typeof dialog.showModal === 'function') {
+            dialog.showModal();
+        } else {
+            dialog.setAttribute('open', '');
+        }
+        isOpen = true;
+        document.body.classList.add('meeting-dialog-open');
+    }
+
+    function closeMeetingDialog() {
+        if (typeof dialog.close === 'function') {
+            dialog.close();
+        } else {
+            dialog.removeAttribute('open');
+        }
+        finishClose();
+    }
+
+    // Delegated so all triggers work (including those inside the workbench).
+    document.addEventListener('click', function (event) {
+        const target = event.target;
+        const trigger = target && target.closest ? target.closest('[data-meeting-trigger]') : null;
+        if (!trigger || dialog.open) return;
+        openMeetingDialog(trigger);
+    });
+    dialog.querySelector('.meeting-dialog__close').addEventListener('click', closeMeetingDialog);
+
+    // Clicking the backdrop (outside the dialog) closes it
+    dialog.addEventListener('click', function (event) {
+        if (event.target === dialog) closeMeetingDialog();
+    });
+
+    // Native close (Escape, form method=dialog, etc.)
+    dialog.addEventListener('close', finishClose);
+
+    // Explicit Escape handling (works even when the native cancel is not delivered,
+    // e.g. focus sits on the scrollable dialog body).
+    document.addEventListener('keydown', function (event) {
+        if (!isOpen) return;
+        if (event.key === 'Escape' || event.key === 'Esc') {
+            event.preventDefault();
+            closeMeetingDialog();
+        }
+    });
+
+    // Safety net: some browsers may not deliver the native `close` event.
+    // Watching the `open` attribute keeps the scroll lock and focus in sync.
+    if (typeof MutationObserver === 'function') {
+        new MutationObserver(function () {
+            if (!dialog.open) finishClose();
+        }).observe(dialog, { attributes: true, attributeFilter: ['open'] });
+    }
+})();
+// ============================================================
+// GM SOFT WORKBENCH (English page — optional section)
+// ============================================================
+(function () {
+    const section = document.querySelector('.workbench-section');
+    if (!section) return;
+
+    const tabs = Array.prototype.slice.call(section.querySelectorAll('[data-wb-tab]'));
+    const panels = Array.prototype.slice.call(section.querySelectorAll('[data-wb-panel]'));
+    const stages = Array.prototype.slice.call(section.querySelectorAll('[data-wb-stage]'));
+    if (tabs.length === 0) return;
+
+    function activate(name, focusTab) {
+        tabs.forEach(function (tab) {
+            const selected = tab.getAttribute('data-wb-tab') === name;
+            tab.setAttribute('aria-selected', selected ? 'true' : 'false');
+            tab.tabIndex = selected ? 0 : -1;
+            if (selected && focusTab) tab.focus();
+        });
+        panels.forEach(function (panel) {
+            panel.hidden = panel.getAttribute('data-wb-panel') !== name;
+        });
+        stages.forEach(function (stage) {
+            stage.classList.toggle('is-active', stage.getAttribute('data-wb-stage') === name);
+        });
+    }
+
+    const initial = tabs.filter(function (tab) {
+        return tab.getAttribute('aria-selected') === 'true';
+    })[0] || tabs[0];
+    activate(initial.getAttribute('data-wb-tab'), false);
+
+    tabs.forEach(function (tab, index) {
+        tab.addEventListener('click', function () {
+            activate(tab.getAttribute('data-wb-tab'), false);
+        });
+        tab.addEventListener('keydown', function (event) {
+            const keys = ['ArrowRight', 'ArrowLeft', 'Home', 'End'];
+            if (keys.indexOf(event.key) === -1) return;
+            event.preventDefault();
+            let next = index;
+            if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+            if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+            if (event.key === 'Home') next = 0;
+            if (event.key === 'End') next = tabs.length - 1;
+            activate(tabs[next].getAttribute('data-wb-tab'), true);
+        });
+    });
+})();

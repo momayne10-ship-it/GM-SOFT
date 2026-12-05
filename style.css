@@ -6512,8 +6512,10 @@ html[data-intro="done"] .gmi { display: none; }
 .gmi-meta-text {
     font-style: normal;
     font-family: var(--font-primary);
+    font-weight: 700;
     font-size: clamp(12px, 1.3vw, 15px);
-    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
     line-height: 1.5;
     color: var(--color-text-dim);
     min-width: 0;

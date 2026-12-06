@@ -6968,36 +6968,73 @@ html[data-intro="on"] .wa-float {
     background: #10b981;
 }
 
-/* ---------- Build cards (dark) ---------- */
+/* ---------- Build cards ---------- */
 .sp-build-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 1.2rem;
+    gap: 1.35rem;
 }
 
 .sp-build-card {
     position: relative;
-    padding: 2.1rem 1.8rem;
-    border-radius: 22px;
-    background: rgba(255, 255, 255, 0.035);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    transition: transform 0.35s ease, border-color 0.35s ease, background 0.35s ease;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    isolation: isolate;
+    padding: 2.1rem 1.8rem 1.95rem;
+    border-radius: 24px;
+    border: 1px solid #e3ebf1;
+    background:
+        radial-gradient(130% 90% at 100% 0%, rgba(16, 185, 129, 0.08), transparent 55%),
+        #ffffff;
+    box-shadow: 0 16px 36px -26px rgba(15, 23, 42, 0.4);
+    transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1),
+                box-shadow 0.45s ease,
+                border-color 0.45s ease;
+}
+
+.sp-build-card::before {
+    content: '';
+    position: absolute;
+    right: -34px;
+    bottom: -46px;
+    width: 180px;
+    height: 180px;
+    background-image: radial-gradient(rgba(16, 185, 129, 0.28) 1.1px, transparent 1.2px);
+    background-size: 13px 13px;
+    -webkit-mask-image: radial-gradient(circle at 100% 100%, #000 0%, transparent 70%);
+    mask-image: radial-gradient(circle at 100% 100%, #000 0%, transparent 70%);
+    opacity: 0.5;
+    transition: opacity 0.45s ease;
+    pointer-events: none;
+    z-index: -1;
 }
 
 .sp-build-card:hover {
-    transform: translateY(-5px);
-    border-color: rgba(16, 185, 129, 0.4);
-    background: rgba(16, 185, 129, 0.05);
+    transform: translateY(-6px);
+    border-color: rgba(16, 185, 129, 0.32);
+    box-shadow: 0 32px 60px -30px rgba(15, 23, 42, 0.5);
+}
+
+.sp-build-card:hover::before {
+    opacity: 1;
 }
 
 .sp-build-index {
     position: absolute;
-    top: 1.4rem;
-    right: 1.5rem;
-    color: rgba(255, 255, 255, 0.28);
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
+    top: 1.55rem;
+    right: 1.6rem;
+    font-size: 2.4rem;
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(15, 23, 42, 0.16);
+    transition: -webkit-text-stroke-color 0.45s ease;
+}
+
+.sp-build-card:hover .sp-build-index {
+    -webkit-text-stroke-color: rgba(5, 150, 105, 0.55);
 }
 
 .sp-build-icon {
@@ -7007,24 +7044,34 @@ html[data-intro="on"] .wa-float {
     height: 50px;
     margin-bottom: 1.1rem;
     border-radius: 15px;
-    background: rgba(16, 185, 129, 0.12);
-    color: #6ee7b7;
+    border: 1px solid rgba(16, 185, 129, 0.18);
+    background: linear-gradient(150deg, rgba(16, 185, 129, 0.18), rgba(16, 185, 129, 0.04));
+    color: #047857;
     font-size: 1.2rem;
+    transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1),
+                border-color 0.45s ease;
+}
+
+.sp-build-card:hover .sp-build-icon {
+    transform: translateY(-2px) rotate(-3deg);
+    border-color: rgba(16, 185, 129, 0.4);
 }
 
 .sp-build-card h3 {
     margin: 0 0 0.5rem;
-    color: #f2f6f8;
+    color: #111827;
     font-size: 1.25rem;
     font-weight: 800;
     line-height: 1.3;
+    text-wrap: balance;
 }
 
 .sp-build-card p {
     margin: 0;
-    color: #94a3b3;
+    color: #5f6b7a;
     font-size: 0.95rem;
     line-height: 1.75;
+    text-wrap: pretty;
 }
 
 /* ---------- Deliverables split ---------- */
@@ -7230,7 +7277,7 @@ html[data-intro="on"] .wa-float {
     left: 62px;
     width: calc(100% + 1.2rem - 58px);
     height: 1px;
-    background: linear-gradient(90deg, rgba(16, 185, 129, 0.55), rgba(16, 185, 129, 0.12));
+    background: linear-gradient(90deg, rgba(5, 150, 105, 0.5), rgba(5, 150, 105, 0.1));
     pointer-events: none;
 }
 
@@ -7249,17 +7296,18 @@ html[data-intro="on"] .wa-float {
     width: 46px;
     height: 46px;
     border-radius: 50%;
-    border: 1px solid rgba(16, 185, 129, 0.45);
-    background: #080d12;
-    color: #6ee7b7;
+    border: 1px solid rgba(16, 185, 129, 0.4);
+    background: #ffffff;
+    color: #047857;
     font-size: 0.78rem;
     font-weight: 800;
     letter-spacing: 0.06em;
+    box-shadow: 0 8px 18px -10px rgba(5, 150, 105, 0.45);
 }
 
 .sp-step h3 {
     margin: 0 0 0.65rem;
-    color: #f2f6f8;
+    color: #111827;
     font-size: 1.15rem;
     font-weight: 800;
     line-height: 1.3;
@@ -7278,7 +7326,7 @@ html[data-intro="on"] .wa-float {
     display: flex;
     align-items: flex-start;
     gap: 0.5rem;
-    color: #b7c4cf;
+    color: #5f6b7a;
     font-size: 0.9rem;
     line-height: 1.55;
     text-wrap: pretty;
@@ -7293,12 +7341,12 @@ html[data-intro="on"] .wa-float {
     margin-top: 0.05rem;
     border-radius: 7px;
     background: rgba(16, 185, 129, 0.1);
-    color: #6ee7b7;
+    color: #047857;
     font-size: 0.62rem;
 }
 
 .sp-step-list strong {
-    color: #f0f6f8;
+    color: #047857;
     font-weight: 800;
 }
 
@@ -7678,7 +7726,24 @@ html[data-intro="on"] .wa-float {
 
 [dir="rtl"] .sp-build-index {
     right: auto;
-    left: 1.5rem;
+    left: 1.6rem;
+}
+
+[dir="rtl"] .sp-build-card {
+    background:
+        radial-gradient(130% 90% at 0% 0%, rgba(16, 185, 129, 0.08), transparent 55%),
+        #ffffff;
+}
+
+[dir="rtl"] .sp-build-card::before {
+    right: auto;
+    left: -34px;
+    -webkit-mask-image: radial-gradient(circle at 0% 100%, #000 0%, transparent 70%);
+    mask-image: radial-gradient(circle at 0% 100%, #000 0%, transparent 70%);
+}
+
+[dir="rtl"] .sp-build-card:hover .sp-build-icon {
+    transform: translateY(-2px) rotate(3deg);
 }
 
 [dir="rtl"] .sp-panel::before {
@@ -7689,7 +7754,7 @@ html[data-intro="on"] .wa-float {
 [dir="rtl"] .sp-step:not(:last-child)::before {
     left: auto;
     right: 62px;
-    background: linear-gradient(270deg, rgba(16, 185, 129, 0.55), rgba(16, 185, 129, 0.12));
+    background: linear-gradient(270deg, rgba(5, 150, 105, 0.5), rgba(5, 150, 105, 0.1));
 }
 
 [dir="rtl"] .sp-step-num {

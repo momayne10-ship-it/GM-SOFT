@@ -1763,14 +1763,9 @@ ul {
         align-items: flex-start;
         gap: 6px;
         padding: 14px 12px 12px;
-        background:
-            radial-gradient(140% 180% at 50% -40%, rgba(16, 185, 129, 0.16), transparent 60%),
-            radial-gradient(120% 160% at 85% 0%, rgba(77, 127, 255, 0.12), transparent 55%),
-            linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01));
-        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 18px 30px -24px rgba(0, 0, 0, 0.9);
-        backdrop-filter: blur(16px) saturate(140%);
-        -webkit-backdrop-filter: blur(16px) saturate(140%);
+        background: none;
+        border-bottom: 0;
+        box-shadow: none;
         overflow-x: auto;
         overflow-y: hidden;
         scroll-snap-type: x mandatory;
@@ -1804,10 +1799,9 @@ ul {
     .gm-msg-chip:hover { opacity: 0.85; }
     .gm-msg-chip.active {
         opacity: 1;
-        background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
-        border-color: rgba(255, 255, 255, 0.09);
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 14px 28px -18px rgba(16, 185, 129, 0.55);
-        transform: translateY(-1px);
+        background: none;
+        border-color: transparent;
+        box-shadow: none;
     }
     .gm-msg-chip:focus-visible {
         outline: 2px solid rgba(77, 127, 255, 0.7);
@@ -1822,21 +1816,7 @@ ul {
         place-items: center;
     }
     .gm-msg-chip-avatar-wrap::before {
-        content: "";
-        position: absolute;
-        inset: -5px;
-        border-radius: 50%;
-        background: radial-gradient(circle at 30% 20%, rgba(16, 185, 129, 0.4), rgba(77, 127, 255, 0.22) 55%, transparent 72%);
-        filter: blur(6px);
-        opacity: 0;
-        transform: scale(0.8);
-        pointer-events: none;
-        transition: opacity 0.4s ease, transform 0.4s ease;
-    }
-    .gm-msg-chip.active .gm-msg-chip-avatar-wrap::before {
-        opacity: 1;
-        transform: scale(1);
-        animation: gmChipPulse 2.4s ease-in-out infinite;
+        display: none;
     }
 
     .gm-msg-chip-ring {

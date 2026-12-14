@@ -846,90 +846,90 @@ document.addEventListener('DOMContentLoaded', function() {
 
   const conversations = isAr ? [
     { name: 'Karim B.', initial: 'K', color: '#2f5c46', via: 'WhatsApp', messages: [
-      { who: 'them', text: 'مرحبًا GM SOFT، الموقع طلع أفضل مما توقعنا.' },
-      { who: 'me', text: 'شكرًا لك! سعيد أنه نال إعجابك.' },
-      { who: 'them', text: 'نظيف وسريع وبالضبط كما نحتاج.' },
-      { who: 'me', text: 'اهتممنا بالأداء وبكل تفصيلة صغيرة.' },
-      { who: 'them', text: 'التواصل كان واضحًا طوال فترة العمل. شكرًا لكم!' }
+      { who: 'them', text: 'مرحبًا GM SOFT، الموقع طلع أفضل مما توقعنا 🤩' },
+      { who: 'me', text: 'شكرًا لك! سعيد أنه نال إعجابك 🙌' },
+      { who: 'them', text: 'نظيف وسريع وبالضبط كما نحتاج ⚡' },
+      { who: 'me', text: 'اهتممنا بالأداء وبكل تفصيلة صغيرة ✨' },
+      { who: 'them', text: 'التواصل كان واضحًا طوال فترة العمل. شكرًا لكم! 🙏' }
     ]},
     { name: 'Sarah M.', initial: 'S', color: '#5c2f4a', via: 'Instagram DM', messages: [
-      { who: 'them', text: 'أعجبني التواصل والنتيجة النهائية.' },
-      { who: 'me', text: 'هذا يعني لنا الكثير، شكرًا!' },
-      { who: 'them', text: 'تم التسليم في الوقت المحدد والتصميم يبدو احترافيًا.' },
-      { who: 'me', text: 'دائمًا نهدف للجودة والتسليم في الوقت.' },
-      { who: 'them', text: 'عمل رائع! سأنصح بكم.' }
+      { who: 'them', text: 'أعجبني التواصل والنتيجة النهائية ❤️' },
+      { who: 'me', text: 'هذا يعني لنا الكثير، شكرًا! 😊' },
+      { who: 'them', text: 'تم التسليم في الوقت المحدد والتصميم يبدو احترافيًا 👌' },
+      { who: 'me', text: 'دائمًا نهدف للجودة والتسليم في الوقت ⏱️' },
+      { who: 'them', text: 'عمل رائع! سأنصح بكم 🔥' }
     ]},
     { name: 'Yacine D.', initial: 'Y', color: '#2b4f7a', via: 'Telegram', messages: [
-      { who: 'them', text: 'عمل احترافي من البداية إلى النهاية.' },
-      { who: 'me', text: 'شكرًا ياسين! كان من دواعي سرورنا.' },
-      { who: 'them', text: 'لوحة التحكم سهلة جدًا في الاستخدام.' },
-      { who: 'me', text: 'بنيناها لتكبر مع عملك.' },
-      { who: 'them', text: 'والأداء ممتاز أيضًا.' }
+      { who: 'them', text: 'عمل احترافي من البداية إلى النهاية 👏' },
+      { who: 'me', text: 'شكرًا ياسين! كان من دواعي سرورنا 🤝' },
+      { who: 'them', text: 'لوحة التحكم سهلة جدًا في الاستخدام 🖥️' },
+      { who: 'me', text: 'بنيناها لتكبر مع عملك 📈' },
+      { who: 'them', text: 'والأداء ممتاز أيضًا ⚡' }
     ]},
     { name: 'Lina A.', initial: 'L', color: '#3a3a68', via: 'Email', messages: [
-      { who: 'them', text: 'تجربة رائعة مع GM SOFT.' },
-      { who: 'me', text: 'شكرًا لينا!' },
-      { who: 'them', text: 'الفريق فهم احتياجاتنا تمامًا.' },
-      { who: 'me', text: 'هذا أول ما نحاول فعله دائمًا.' },
-      { who: 'them', text: 'قدمتم منتجًا قويًا. أنصح بكم بشدة.' }
+      { who: 'them', text: 'تجربة رائعة مع GM SOFT ✨' },
+      { who: 'me', text: 'شكرًا لينا! 🙏' },
+      { who: 'them', text: 'الفريق فهم احتياجاتنا تمامًا 🎯' },
+      { who: 'me', text: 'هذا أول ما نحاول فعله دائمًا 💡' },
+      { who: 'them', text: 'قدمتم منتجًا قويًا. أنصح بكم بشدة 🌟' }
     ]}
   ] : isFr ? [
     { name: 'Karim B.', initial: 'K', color: '#2f5c46', via: 'WhatsApp', messages: [
-      { who: 'them', text: "Bonjour GM SOFT, le site est encore mieux que ce qu'on imaginait." },
-      { who: 'me', text: 'Merci ! Ravi que ça vous plaise.' },
-      { who: 'them', text: "Propre, rapide et exactement ce qu'il nous fallait." },
-      { who: 'me', text: 'Nous avons soigné la performance et chaque petit détail.' },
-      { who: 'them', text: 'La communication était claire tout au long du projet. Merci !' }
+      { who: 'them', text: "Bonjour GM SOFT, le site est encore mieux que ce qu'on imaginait 🤩" },
+      { who: 'me', text: 'Merci ! Ravi que ça vous plaise 🙌' },
+      { who: 'them', text: "Propre, rapide et exactement ce qu'il nous fallait ⚡" },
+      { who: 'me', text: 'Nous avons soigné la performance et chaque petit détail ✨' },
+      { who: 'them', text: 'La communication était claire tout au long du projet. Merci ! 🙏' }
     ]},
     { name: 'Sarah M.', initial: 'S', color: '#5c2f4a', via: 'Instagram DM', messages: [
-      { who: 'them', text: "J'ai adoré la communication et le résultat final." },
-      { who: 'me', text: 'Ça me touche beaucoup, merci !' },
-      { who: 'them', text: 'Tout a été livré à temps et le design est vraiment premium.' },
-      { who: 'me', text: 'Nous visons toujours la qualité et la ponctualité.' },
-      { who: 'them', text: 'Bravo ! Je vous recommanderai.' }
+      { who: 'them', text: "J'ai adoré la communication et le résultat final ❤️" },
+      { who: 'me', text: 'Ça me touche beaucoup, merci ! 😊' },
+      { who: 'them', text: 'Tout a été livré à temps et le design est vraiment premium 👌' },
+      { who: 'me', text: 'Nous visons toujours la qualité et la ponctualité ⏱️' },
+      { who: 'them', text: 'Bravo ! Je vous recommanderai 🔥' }
     ]},
     { name: 'Yacine D.', initial: 'Y', color: '#2b4f7a', via: 'Telegram', messages: [
-      { who: 'them', text: 'Un travail professionnel du début à la fin.' },
-      { who: 'me', text: 'Merci Yacine ! Ce fut un plaisir.' },
-      { who: 'them', text: 'Le tableau de bord est très simple à utiliser.' },
-      { who: 'me', text: 'Nous l’avons conçu pour évoluer avec votre activité.' },
-      { who: 'them', text: 'Les performances sont excellentes aussi.' }
+      { who: 'them', text: 'Un travail professionnel du début à la fin 👏' },
+      { who: 'me', text: 'Merci Yacine ! Ce fut un plaisir 🤝' },
+      { who: 'them', text: 'Le tableau de bord est très simple à utiliser 🖥️' },
+      { who: 'me', text: 'Nous l’avons conçu pour évoluer avec votre activité 📈' },
+      { who: 'them', text: 'Les performances sont excellentes aussi ⚡' }
     ]},
     { name: 'Lina A.', initial: 'L', color: '#3a3a68', via: 'Email', messages: [
-      { who: 'them', text: 'Excellente expérience avec GM SOFT.' },
-      { who: 'me', text: 'Merci Lina !' },
-      { who: 'them', text: "L'équipe a parfaitement compris nos besoins." },
-      { who: 'me', text: "C'est toujours la première chose que nous faisons." },
-      { who: 'them', text: 'Un produit solide. Je recommande vivement.' }
+      { who: 'them', text: 'Excellente expérience avec GM SOFT ✨' },
+      { who: 'me', text: 'Merci Lina ! 🙏' },
+      { who: 'them', text: "L'équipe a parfaitement compris nos besoins 🎯" },
+      { who: 'me', text: "C'est toujours la première chose que nous faisons 💡" },
+      { who: 'them', text: 'Un produit solide. Je recommande vivement 🌟' }
     ]}
   ] : [
     { name: 'Karim B.', initial: 'K', color: '#2f5c46', via: 'WhatsApp', messages: [
-      { who: 'them', text: 'Hi GM SOFT, the website turned out better than we expected.' },
-      { who: 'me', text: 'Thank you! Glad it worked out for you.' },
-      { who: 'them', text: 'Clean, fast, and exactly what we needed.' },
-      { who: 'me', text: 'We focused on performance and every small detail.' },
-      { who: 'them', text: 'Communication was clear during the whole process. Thank you!' }
+      { who: 'them', text: 'Hi GM SOFT, the website turned out better than we expected 🤩' },
+      { who: 'me', text: 'Thank you! Glad it worked out for you 🙌' },
+      { who: 'them', text: 'Clean, fast, and exactly what we needed ⚡' },
+      { who: 'me', text: 'We focused on performance and every small detail ✨' },
+      { who: 'them', text: 'Communication was clear during the whole process. Thank you! 🙏' }
     ]},
     { name: 'Sarah M.', initial: 'S', color: '#5c2f4a', via: 'Instagram DM', messages: [
-      { who: 'them', text: 'I loved the communication and the final result.' },
-      { who: 'me', text: 'That means a lot, thank you!' },
-      { who: 'them', text: 'Everything was delivered on time and the design looks premium.' },
-      { who: 'me', text: 'We always aim for quality and on-time delivery.' },
-      { who: 'them', text: "Great job! I'll recommend you." }
+      { who: 'them', text: 'I loved the communication and the final result ❤️' },
+      { who: 'me', text: 'That means a lot, thank you! 😊' },
+      { who: 'them', text: 'Everything was delivered on time and the design looks premium 👌' },
+      { who: 'me', text: 'We always aim for quality and on-time delivery ⏱️' },
+      { who: 'them', text: "Great job! I'll recommend you 🔥" }
     ]},
     { name: 'Yacine D.', initial: 'Y', color: '#2b4f7a', via: 'Telegram', messages: [
-      { who: 'them', text: 'Professional work from start to finish.' },
-      { who: 'me', text: 'Thanks Yacine! It was a pleasure.' },
-      { who: 'them', text: 'The dashboard is super easy to use.' },
-      { who: 'me', text: 'We built it to scale with your business.' },
-      { who: 'them', text: 'The performance is excellent too.' }
+      { who: 'them', text: 'Professional work from start to finish 👏' },
+      { who: 'me', text: 'Thanks Yacine! It was a pleasure 🤝' },
+      { who: 'them', text: 'The dashboard is super easy to use 🖥️' },
+      { who: 'me', text: 'We built it to scale with your business 📈' },
+      { who: 'them', text: 'The performance is excellent too ⚡' }
     ]},
     { name: 'Lina A.', initial: 'L', color: '#3a3a68', via: 'Email', messages: [
-      { who: 'them', text: 'Great experience working with GM SOFT.' },
-      { who: 'me', text: 'Thank you Lina!' },
-      { who: 'them', text: 'The team understood our needs perfectly.' },
-      { who: 'me', text: "That's what we always try to do first." },
-      { who: 'them', text: 'Delivered a solid product. Highly recommended.' }
+      { who: 'them', text: 'Great experience working with GM SOFT ✨' },
+      { who: 'me', text: 'Thank you Lina! 🙏' },
+      { who: 'them', text: 'The team understood our needs perfectly 🎯' },
+      { who: 'me', text: "That's what we always try to do first 💡" },
+      { who: 'them', text: 'Delivered a solid product. Highly recommended 🌟' }
     ]}
   ];
 
